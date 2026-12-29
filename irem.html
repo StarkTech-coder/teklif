@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10090c">
+    <title>Irem'e Özel</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --black: #10090c;
+            --gold: #d8b77b;
+            --cream: #f3e8d5;
+            --muted: #b9a9a6;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 50% 45%,
+                    rgba(104, 22, 49, .32),
+                    transparent 48%),
+                radial-gradient(ellipse at 15% 90%,
+                    rgba(65, 13, 31, .3),
+                    transparent 45%),
+                linear-gradient(145deg, #0b080a, #1b0b12 55%, #10090c);
+            color: var(--cream);
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .15;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .ambient {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(117, 24, 52, .12);
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            animation: ambient 9s ease-in-out infinite alternate;
+        }
+
+        .ambient.one {
+            top: -180px;
+            left: -150px;
+        }
+
+        .ambient.two {
+            bottom: -200px;
+            right: -150px;
+            animation-delay: 2s;
+        }
+
+        @keyframes ambient {
+            to {
+                transform: translate(60px, 40px) scale(1.2);
+            }
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 410px;
+            padding: 42px 30px 38px;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid rgba(216, 183, 123, .28);
+            background:
+                linear-gradient(145deg,
+                    rgba(36, 17, 25, .97),
+                    rgba(17, 10, 14, .98));
+            box-shadow:
+                0 30px 90px rgba(0, 0, 0, .65),
+                0 0 45px rgba(116, 24, 52, .12),
+                inset 0 0 35px rgba(255, 255, 255, .015);
+            animation: cardIn .9s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .card::before,
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-color: rgba(216, 183, 123, .55);
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .card::before {
+            top: 10px;
+            left: 10px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .card::after {
+            right: 10px;
+            bottom: 10px;
+            border-width: 0 1px 1px 0;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px auto;
+            color: var(--gold);
+            opacity: .75;
+            font-size: 13px;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            width: 42px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+
+        .ornament::after {
+            transform: rotate(180deg);
+        }
+
+        h1 {
+            margin: 0 0 17px;
+            color: var(--gold);
+            font-size: clamp(27px, 7vw, 35px);
+            font-weight: normal;
+            line-height: 1.25;
+            text-shadow: 0 0 25px rgba(216, 183, 123, .15);
+        }
+
+        p {
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.85;
+            margin: 0 0 28px;
+        }
+
+        p strong {
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        button {
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            transition:
+                transform .3s ease,
+                background .3s ease,
+                box-shadow .3s ease,
+                opacity .3s ease;
+        }
+
+        #yesBtn {
+            width: 80%;
+            padding: 15px 30px;
+            border: 1px solid #d9b77b;
+            border-radius: 2px;
+            background: linear-gradient(135deg, #a72b4b, #67152d);
+            color: #fff5e6;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            box-shadow: 0 8px 25px rgba(139, 24, 56, .3);
+        }
+
+        #yesBtn:hover {
+            background: linear-gradient(135deg, #c13b5d, #801c39);
+            box-shadow: 0 8px 35px rgba(193, 59, 93, .35);
+            transform: translateY(-2px);
+        }
+
+        #yesBtn:active {
+            transform: scale(.97);
+        }
+
+        #noBtn {
+            width: 55%;
+            padding: 11px 22px;
+            border: 1px solid rgba(216, 183, 123, .28);
+            border-radius: 2px;
+            background: rgba(255, 255, 255, .025);
+            color: #bcaeb0;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        #noBtn:hover {
+            border-color: rgba(216, 183, 123, .65);
+            color: var(--cream);
+        }
+
+        #noBtn.gone {
+            opacity: 0;
+            transform: scale(.2);
+            height: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            pointer-events: none;
+        }
+
+        .shake {
+            animation: shake .4s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        #successMessage {
+            display: none;
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        /* RING SCENE */
+
+        .ring-scene {
+            position: relative;
+            width: 220px;
+            height: 215px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            perspective: 600px;
+        }
+
+        .glow {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            width: 165px;
+            height: 165px;
+            transform: translateX(-50%) scale(.5);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(255, 246, 220, .55),
+                    rgba(216, 183, 123, .2) 35%,
+                    transparent 70%);
+            opacity: 0;
+            animation: glowIn 1.5s ease .8s forwards,
+                pulseGlow 3s ease-in-out 2s infinite;
+        }
+
+        @keyframes glowIn {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        @keyframes pulseGlow {
+            50% {
+                filter: brightness(1.5);
+                opacity: 1;
+                transform: translateX(-50%) scale(1.15);
+            }
+        }
+
+        .box-base {
+            position: absolute;
+            bottom: 12px;
+            width: 150px;
+            height: 65px;
+            z-index: 3;
+            border-radius: 8px 8px 16px 16px;
+            background:
+                linear-gradient(120deg,
+                    #8e1937 0%,
+                    #4a0b20 45%,
+                    #8c1938 100%);
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, .6),
+                inset 0 2px 5px rgba(255, 255, 255, .13);
+        }
+
+        .box-base::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 9px;
+            width: calc(100% - 18px);
+            height: 13px;
+            border-radius: 50%;
+            background: #220711;
+            box-shadow: inset 0 2px 5px #000;
+        }
+
+        .box-base::after {
+            content: "";
+            position: absolute;
+            bottom: 17px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    #8c662f,
+                    #f8e4a9,
+                    #a77c37,
+                    #f8e4a9,
+                    #8c662f);
+        }
+
+        .box-lid {
+            position: absolute;
+            bottom: 69px;
+            width: 154px;
+            height: 55px;
+            z-index: 4;
+            border-radius: 17px 17px 5px 5px;
+            background: linear-gradient(140deg, #a52b4a, #4d0a21);
+            transform-origin: bottom center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .4);
+            animation: openLid 1.2s cubic-bezier(.2, 1, .3, 1) .3s forwards;
+        }
+
+        @keyframes openLid {
+            0% {
+                transform: rotateX(0) translateY(0);
+            }
+
+            100% {
+                transform: rotateX(125deg) translateY(-12px);
+                opacity: .9;
+            }
+        }
+
+        .ring {
+            position: absolute;
+            bottom: 48px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translateY(25px) scale(.6);
+            opacity: 0;
+            animation:
+                riseRing 1.2s cubic-bezier(.3, 1.5, .5, 1) .7s forwards,
+                floatRing 3s ease-in-out 1.9s infinite;
+        }
+
+        @keyframes riseRing {
+            to {
+                transform: translateY(-55px) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes floatRing {
+            50% {
+                transform: translateY(-65px);
+            }
+        }
+
+        .diamond {
+            width: 53px;
+            height: 48px;
+            margin-bottom: -7px;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(255, 245, 211, .8));
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            50% {
+                filter:
+                    drop-shadow(0 0 20px #fff) brightness(1.3);
+            }
+        }
+
+        .band-real {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 7px solid #d8b77b;
+            background: transparent;
+            box-shadow:
+                inset 0 0 5px rgba(0, 0, 0, .4),
+                0 0 12px rgba(216, 183, 123, .55);
+        }
+
+        /* INDEPENDENT FULL-SCREEN ROSE SCENE */
+
+        .rose-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 25px 18px;
+            background:
+                radial-gradient(ellipse at 50% 43%,
+                    rgba(105, 20, 43, .35),
+                    transparent 42%),
+                radial-gradient(ellipse at 50% 90%,
+                    rgba(71, 16, 32, .25),
+                    transparent 55%),
+                linear-gradient(160deg,
+                    #080609,
+                    #1a0a12 48%,
+                    #0c080b);
+            opacity: 0;
+        }
+
+        .rose-stage.active {
+            display: flex;
+            animation: stageReveal 1.5s ease forwards;
+        }
+
+        @keyframes stageReveal {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .rose-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .1;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+        }
+
+        .rose-stage-title {
+            position: relative;
+            z-index: 2;
+            margin: 0 0 5px;
+            color: rgba(216, 183, 123, .75);
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: stageTextIn 1.2s ease 1s forwards;
+        }
+
+        .rose-display {
+            position: relative;
+            width: min(100%, 510px);
+            height: min(66vh, 590px);
+            min-height: 390px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rose-aura {
+            position: absolute;
+            width: min(80vw, 440px);
+            height: min(80vw, 440px);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(163, 36, 65, .25),
+                    rgba(116, 25, 48, .12) 38%,
+                    transparent 70%);
+            filter: blur(12px);
+            opacity: 0;
+            animation: auraReveal 3s ease 1s forwards,
+                auraPulse 5s ease-in-out 4s infinite alternate;
+        }
+
+        @keyframes auraReveal {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes auraPulse {
+            to {
+                transform: scale(1.15);
+                opacity: .65;
+            }
+        }
+
+        .rose-floor-light {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            width: 270px;
+            height: 55px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse,
+                    rgba(177, 44, 69, .24),
+                    transparent 70%);
+            filter: blur(9px);
+            opacity: 0;
+            animation: floorReveal 2s ease 2.5s forwards;
+        }
+
+        @keyframes floorReveal {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .rose-large {
+            position: relative;
+            z-index: 2;
+            width: min(92vw, 430px);
+            height: min(65vh, 570px);
+            overflow: visible;
+            opacity: 0;
+            transform: translateY(70px) scale(.72);
+            animation: roseEntrance 2.1s cubic-bezier(.2, .8, .2, 1) .3s forwards,
+                roseBreath 5s ease-in-out 2.5s infinite;
+        }
+
+        @keyframes roseEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes roseBreath {
+            50% {
+                transform: translateY(-7px) scale(1.015);
+            }
+        }
+
+        .stem-draw {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: stemDrawing 2.6s cubic-bezier(.4, 0, .2, 1) 1.5s forwards;
+        }
+
+        @keyframes stemDrawing {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .leaf-growing {
+            transform-box: fill-box;
+            transform-origin: 50% 90%;
+            opacity: 0;
+            transform: scale(.05) rotate(-15deg);
+            animation: leafOpening 1.5s cubic-bezier(.2, .8, .2, 1) forwards;
+        }
+
+        .leaf-one {
+            animation-delay: 2.2s;
+        }
+
+        .leaf-two {
+            animation-delay: 2.7s;
+        }
+
+        .leaf-three {
+            animation-delay: 3.1s;
+        }
+
+        @keyframes leafOpening {
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .petal {
+            transform-box: fill-box;
+            transform-origin: 50% 85%;
+            opacity: 0;
+            transform: scale(.05) rotate(25deg);
+            animation: petalOpening 1.8s cubic-bezier(.16, .8, .25, 1) forwards;
+        }
+
+        .petal-back-left {
+            animation-delay: 2.8s;
+        }
+
+        .petal-back-right {
+            animation-delay: 3s;
+        }
+
+        .petal-back-top {
+            animation-delay: 3.2s;
+        }
+
+        .petal-outer-left {
+            animation-delay: 3.4s;
+        }
+
+        .petal-outer-right {
+            animation-delay: 3.6s;
+        }
+
+        .petal-outer-front {
+            animation-delay: 3.8s;
+        }
+
+        .petal-middle-left {
+            animation-delay: 4s;
+        }
+
+        .petal-middle-right {
+            animation-delay: 4.2s;
+        }
+
+        .petal-middle-front {
+            animation-delay: 4.4s;
+        }
+
+        .petal-inner-left {
+            animation-delay: 4.6s;
+        }
+
+        .petal-inner-right {
+            animation-delay: 4.8s;
+        }
+
+        .petal-center {
+            animation-delay: 5s;
+        }
+
+        @keyframes petalOpening {
+            0% {
+                opacity: 0;
+                transform: scale(.05) rotate(25deg);
+            }
+
+            65% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .rose-message-large {
+            position: relative;
+            z-index: 3;
+            max-width: 390px;
+            margin: -5px auto 0;
+            text-align: center;
+            color: #d9c5a3;
+            font-family: Georgia, serif;
+            font-size: clamp(13px, 3.5vw, 16px);
+            line-height: 1.9;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: stageTextIn 1.5s ease 5.7s forwards;
+        }
+
+        .rose-message-large strong {
+            color: var(--gold);
+            font-weight: normal;
+        }
+
+        @keyframes stageTextIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rose-letter-button {
+            position: relative;
+            z-index: 3;
+            margin-top: 22px;
+            padding: 13px 27px;
+            border: 1px solid rgba(216, 183, 123, .65);
+            background: rgba(20, 9, 14, .55);
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: stageTextIn 1.2s ease 7s forwards;
+        }
+
+        .rose-letter-button:hover {
+            background: rgba(216, 183, 123, .12);
+            transform: translateY(-2px);
+        }
+
+        .rose-sparkle {
+            position: absolute;
+            z-index: 1;
+            color: #d8b77b;
+            pointer-events: none;
+            opacity: 0;
+            animation: roseSparkle 4s ease-in-out infinite;
+        }
+
+        @keyframes roseSparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(.3) translateY(10px);
+            }
+
+            45% {
+                opacity: .8;
+                transform: scale(1) translateY(-10px);
+            }
+
+            70% {
+                opacity: .3;
+            }
+        }
+
+        /* PARTICLES */
+
+        .particle {
+            position: fixed;
+            bottom: -30px;
+            z-index: 5;
+            pointer-events: none;
+            animation: flyUp linear forwards;
+            text-shadow: 0 0 12px rgba(216, 183, 123, .7);
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(.8);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(260deg) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* LETTER */
+
+        .letter-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: rgba(5, 3, 4, .88);
+            backdrop-filter: blur(8px);
+            animation: fadeIn .5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .letter {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            padding: 42px 30px;
+            background:
+                linear-gradient(135deg, #f1e5ce, #d9c5a3);
+            color: #39232a;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, .6);
+            animation: letterOpen .8s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        @keyframes letterOpen {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .letter h2 {
+            font-size: 25px;
+            font-weight: normal;
+            color: #641a32;
+            margin: 0 0 25px;
+        }
+
+        .letter p {
+            color: #49323a;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            text-align: left;
+            line-height: 1.9;
+        }
+
+        .letter-signature {
+            margin-top: 25px;
+            text-align: right;
+            color: #741d39;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: -18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #c54b5d, #641225);
+            color: #e9c98e;
+            font-size: 19px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+        }
+
+        .close-letter {
+            display: block;
+            margin: 25px auto 0;
+            padding: 10px 25px;
+            background: transparent;
+            border: 1px solid #8d6b52;
+            color: #573442;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                padding: 36px 23px;
+            }
+
+            .ring-scene {
+                transform: scale(.9);
+            }
+
+            .letter {
+                padding: 38px 24px;
+            }
+
+            .rose-display {
+                height: 54vh;
+                min-height: 340px;
+            }
+
+            .rose-large {
+                width: 100%;
+                height: 52vh;
+            }
+
+            .rose-message-large {
+                max-width: 330px;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .rose-stage {
+                overflow-y: auto;
+                justify-content: flex-start;
+            }
+
+            .rose-display {
+                height: 390px;
+                min-height: 390px;
+                flex-shrink: 0;
+            }
+
+            .rose-large {
+                height: 390px;
+            }
+
+            .rose-message-large {
+                margin-top: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient one"></div>
+    <div class="ambient two"></div>
+
+    <!-- QUESTION CARD -->
+
+    <main class="card" id="questionBox">
+
+        <div class="eyebrow">SADECE SANA ÖZEL</div>
+
+        <div class="ornament">✦</div>
+
+        <h1 id="titleText">Dinle Irem. 😏</h1>
+
+        <p id="subText">
+            Fazla uzatmaya gerek yok...
+            <br>
+            <strong>Benimle çıkıyor musun?</strong>
+        </p>
+
+        <div class="ornament">✧</div>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="sayYes()">
+                EVET 🖤
+            </button>
+
+            <button id="noBtn" onclick="thinkAgain()">
+                HAYIR
+            </button>
+        </div>
+
+    </main>
+
+
+    <!-- SUCCESS CARD -->
+
+    <section class="card" id="successMessage">
+
+        <div class="eyebrow">SADECE SANA ÖZEL</div>
+
+        <div class="ring-scene">
+
+            <div class="glow"></div>
+
+            <div class="ring">
+
+                <svg class="diamond" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                    <polygon points="16,4 48,4 62,18 32,50 2,18" fill="#e9f5ff" stroke="#c6a96c" stroke-width="2" />
+
+                    <polygon points="16,4 32,18 2,18" fill="#ffffff" />
+                    <polygon points="48,4 62,18 32,18" fill="#b9d8eb" />
+                    <polygon points="16,4 48,4 32,18" fill="#fff9e9" />
+                    <polygon points="2,18 32,18 32,50" fill="#b6d7eb" />
+                    <polygon points="62,18 32,18 32,50" fill="#ffffff" />
+                    <polygon points="24,18 40,18 32,50" fill="#ffffff" opacity=".7" />
+
+                </svg>
+
+                <div class="band-real"></div>
+
+            </div>
+
+            <div class="box-lid"></div>
+            <div class="box-base"></div>
+
+        </div>
+
+        <div class="ornament">✦</div>
+
+        <h1 id="successTitle">
+            Doğru karar, Irem. 😏
+        </h1>
+
+        <p id="successSub">
+            Naz yapmaya gerek yoktu, ikimiz de sonunu biliyorduk.
+            <br>
+            Güzel şeylerin başlangıcı bazen böyle olur. 🖤
+        </p>
+
+    </section>
+
+
+    <!-- INDEPENDENT ROSE SCENE -->
+
+    <section class="rose-stage" id="roseStage">
+
+        <div class="rose-stage-title">SANA BİR ÇİÇEĞİM VAR</div>
+
+        <div class="rose-display">
+
+            <div class="rose-aura"></div>
+            <div class="rose-floor-light"></div>
+
+            <span class="rose-sparkle" style="top:18%;left:13%;animation-delay:1.5s">✦</span>
+            <span class="rose-sparkle" style="top:32%;right:12%;animation-delay:2.3s">✧</span>
+            <span class="rose-sparkle" style="bottom:25%;left:18%;animation-delay:3s">✦</span>
+            <span class="rose-sparkle" style="bottom:30%;right:17%;animation-delay:2s">✧</span>
+            <span class="rose-sparkle" style="top:12%;right:28%;animation-delay:3.5s">✦</span>
+
+            <svg class="rose-large" viewBox="0 0 430 570" xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <linearGradient id="bigStem" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#9cb477" />
+                        <stop offset="35%" stop-color="#527047" />
+                        <stop offset="100%" stop-color="#1e3828" />
+                    </linearGradient>
+
+                    <linearGradient id="bigLeaf" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#a6bd78" />
+                        <stop offset="35%" stop-color="#648451" />
+                        <stop offset="100%" stop-color="#263f2c" />
+                    </linearGradient>
+
+                    <linearGradient id="leafShade" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#75945d" />
+                        <stop offset="100%" stop-color="#1d3425" />
+                    </linearGradient>
+
+                    <radialGradient id="petalDark" cx="35%" cy="20%" r="85%">
+                        <stop offset="0%" stop-color="#e87889" />
+                        <stop offset="45%" stop-color="#a82b4c" />
+                        <stop offset="100%" stop-color="#4b0b20" />
+                    </radialGradient>
+
+                    <radialGradient id="petalRed" cx="35%" cy="15%" r="90%">
+                        <stop offset="0%" stop-color="#ff9aa2" />
+                        <stop offset="35%" stop-color="#dc4967" />
+                        <stop offset="75%" stop-color="#991b3b" />
+                        <stop offset="100%" stop-color="#4b0b20" />
+                    </radialGradient>
+
+                    <radialGradient id="petalLight" cx="35%" cy="15%" r="90%">
+                        <stop offset="0%" stop-color="#ffb4b2" />
+                        <stop offset="40%" stop-color="#ef7080" />
+                        <stop offset="100%" stop-color="#a41e40" />
+                    </radialGradient>
+
+                    <radialGradient id="petalCenter" cx="30%" cy="15%" r="90%">
+                        <stop offset="0%" stop-color="#ffd0c4" />
+                        <stop offset="30%" stop-color="#f0808e" />
+                        <stop offset="75%" stop-color="#c12d50" />
+                        <stop offset="100%" stop-color="#71132d" />
+                    </radialGradient>
+
+                    <linearGradient id="petalEdge" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffb2b3" stop-opacity=".8" />
+                        <stop offset="100%" stop-color="#681027" stop-opacity=".1" />
+                    </linearGradient>
+
+                    <filter id="roseShadow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="8" />
+                    </filter>
+
+                </defs>
+
+                <!-- Stem shadow -->
+
+                <path d="M215 230 C202 320 232 420 210 530" fill="none" stroke="#000" stroke-width="13" opacity=".35"
+                    filter="url(#roseShadow)" />
+
+                <!-- Stem -->
+
+                <path class="stem-draw" d="M215 230 C202 320 232 420 210 530" fill="none" stroke="url(#bigStem)"
+                    stroke-width="11" stroke-linecap="round" />
+
+                <path class="stem-draw" d="M212 280 C211 340 223 410 213 500" fill="none" stroke="#b2c58b"
+                    stroke-width="2" opacity=".45" />
+
+                <!-- Thorns -->
+
+                <path d="M208 350 Q185 330 183 345 Q194 359 208 350Z" fill="#526f43" stroke="#253e2a"
+                    stroke-width="2" />
+
+                <path d="M220 420 Q242 397 247 412 Q235 429 220 420Z" fill="#526f43" stroke="#253e2a"
+                    stroke-width="2" />
+
+                <path d="M213 475 Q194 457 191 470 Q201 485 213 475Z" fill="#526f43" stroke="#253e2a"
+                    stroke-width="2" />
+
+                <!-- Large left leaf -->
+
+                <g class="leaf-growing leaf-one">
+
+                    <path d="M211 385
+                        C166 325 86 310 48 343
+                        C55 408 136 434 211 385Z" fill="url(#bigLeaf)" stroke="#253f2b" stroke-width="3" />
+
+                    <path d="M205 383 C150 371 102 357 55 344" fill="none" stroke="#b0c78b" stroke-width="3"
+                        opacity=".75" />
+
+                    <path d="M151 370 L128 340 M173 378 L160 347 M128 363 L105 337" fill="none" stroke="#a5bd80"
+                        stroke-width="1.8" opacity=".55" />
+
+                    <path d="M110 360 Q83 357 67 366" fill="none" stroke="#1e3927" stroke-width="2" />
+
+                </g>
+
+                <!-- Large right leaf -->
+
+                <g class="leaf-growing leaf-two">
+
+                    <path d="M218 445
+                        C272 378 349 375 380 410
+                        C365 470 294 500 218 445Z" fill="url(#leafShade)" stroke="#203c28" stroke-width="3" />
+
+                    <path d="M225 444 C278 435 329 417 374 412" fill="none" stroke="#a9c183" stroke-width="3"
+                        opacity=".7" />
+
+                    <path d="M278 434 L296 402 M302 425 L326 399 M250 438 L263 410" fill="none" stroke="#a5bd80"
+                        stroke-width="1.8" opacity=".55" />
+
+                </g>
+
+                <!-- Small upper leaf -->
+
+                <g class="leaf-growing leaf-three">
+
+                    <path d="M208 315
+                        C166 274 128 277 117 300
+                        C137 341 180 347 208 315Z" fill="url(#bigLeaf)" stroke="#29452d" stroke-width="2.5" />
+
+                    <path d="M202 314 L123 302" fill="none" stroke="#a9c183" stroke-width="2" opacity=".65" />
+
+                </g>
+
+                <!-- Outer back petals -->
+
+                <g class="petal petal-back-left">
+
+                    <path d="M215 250
+                        C160 255 109 221 117 155
+                        C124 91 177 76 211 116
+                        C234 145 233 207 215 250Z" fill="url(#petalDark)" stroke="#6e1530" stroke-width="3" />
+
+                    <path d="M210 234 C165 197 151 145 164 105" fill="none" stroke="url(#petalEdge)" stroke-width="4"
+                        opacity=".7" />
+
+                </g>
+
+                <g class="petal petal-back-right">
+
+                    <path d="M215 250
+                        C267 246 319 210 308 149
+                        C299 91 252 76 220 115
+                        C193 148 196 213 215 250Z" fill="url(#petalDark)" stroke="#6e1530" stroke-width="3" />
+
+                    <path d="M222 231 C264 190 277 143 259 104" fill="none" stroke="url(#petalEdge)" stroke-width="4"
+                        opacity=".65" />
+
+                </g>
+
+                <g class="petal petal-back-top">
+
+                    <path d="M215 230
+                        C177 200 166 148 190 101
+                        C208 67 244 77 256 112
+                        C275 164 250 207 215 230Z" fill="url(#petalRed)" stroke="#74142d" stroke-width="3" />
+
+                    <path d="M215 207 C203 164 209 123 225 96" fill="none" stroke="#ffb0ad" stroke-width="3"
+                        opacity=".45" />
+
+                </g>
+
+                <!-- Outer petals -->
+
+                <g class="petal petal-outer-left">
+
+                    <path d="M215 245
+                        C160 267 107 247 91 201
+                        C75 155 112 126 150 145
+                        C182 161 205 207 215 245Z" fill="url(#petalRed)" stroke="#74142d" stroke-width="3" />
+
+                    <path d="M202 234 C165 194 137 165 111 161" fill="none" stroke="#ffb2b4" stroke-width="3"
+                        opacity=".4" />
+
+                </g>
+
+                <g class="petal petal-outer-right">
+
+                    <path d="M215 245
+                        C270 266 323 246 339 200
+                        C355 155 318 126 280 145
+                        C248 161 225 207 215 245Z" fill="url(#petalRed)" stroke="#74142d" stroke-width="3" />
+
+                    <path d="M228 234 C265 194 293 165 319 161" fill="none" stroke="#ffb2b4" stroke-width="3"
+                        opacity=".4" />
+
+                </g>
+
+                <g class="petal petal-outer-front">
+
+                    <path d="M215 245
+                        C166 222 133 245 139 284
+                        C146 326 193 337 215 310
+                        C237 337 284 326 291 284
+                        C297 245 264 222 215 245Z" fill="url(#petalDark)" stroke="#651029" stroke-width="3" />
+
+                    <path d="M215 250 C187 269 171 300 180 318" fill="none" stroke="#f78b96" stroke-width="3"
+                        opacity=".5" />
+
+                    <path d="M215 250 C243 269 259 300 250 318" fill="none" stroke="#f78b96" stroke-width="3"
+                        opacity=".5" />
+
+                </g>
+
+                <!-- Middle petals -->
+
+                <g class="petal petal-middle-left">
+
+                    <path d="M215 244
+                        C172 231 150 196 167 162
+                        C181 134 209 145 219 170
+                        C230 196 227 224 215 244Z" fill="url(#petalLight)" stroke="#a32343" stroke-width="2.5" />
+
+                    <path d="M210 225 C187 198 180 176 187 154" fill="none" stroke="#ffd0c4" stroke-width="3"
+                        opacity=".55" />
+
+                </g>
+
+                <g class="petal petal-middle-right">
+
+                    <path d="M215 244
+                        C258 231 280 196 263 162
+                        C249 134 221 145 211 170
+                        C200 196 203 224 215 244Z" fill="url(#petalLight)" stroke="#a32343" stroke-width="2.5" />
+
+                    <path d="M220 225 C243 198 250 176 243 154" fill="none" stroke="#ffd0c4" stroke-width="3"
+                        opacity=".55" />
+
+                </g>
+
+                <g class="petal petal-middle-front">
+
+                    <path d="M215 242
+                        C183 223 174 195 190 177
+                        C203 162 225 169 237 184
+                        C254 205 242 233 215 242Z" fill="url(#petalRed)" stroke="#8a1a37" stroke-width="2.5" />
+
+                    <path d="M213 231 C199 210 201 190 212 178" fill="none" stroke="#ffc0bd" stroke-width="2.5"
+                        opacity=".6" />
+
+                </g>
+
+                <!-- Inner curled petals -->
+
+                <g class="petal petal-inner-left">
+
+                    <path d="M215 239
+                        C190 222 190 193 204 183
+                        C220 174 234 190 231 207
+                        C229 221 222 233 215 239Z" fill="url(#petalCenter)" stroke="#8d1b38" stroke-width="2" />
+
+                    <path d="M211 225 C202 207 209 192 218 187" fill="none" stroke="#ffd1c8" stroke-width="2.5"
+                        opacity=".7" />
+
+                </g>
+
+                <g class="petal petal-inner-right">
+
+                    <path d="M215 239
+                        C239 222 240 193 226 183
+                        C210 174 196 190 199 207
+                        C201 221 208 233 215 239Z" fill="url(#petalCenter)" stroke="#8d1b38" stroke-width="2" />
+
+                    <path d="M219 225 C228 207 221 192 212 187" fill="none" stroke="#ffd1c8" stroke-width="2.5"
+                        opacity=".7" />
+
+                </g>
+
+                <!-- Center spiral -->
+
+                <g class="petal petal-center">
+
+                    <path d="M215 225
+                        C199 220 198 202 210 195
+                        C223 187 236 201 228 212
+                        C224 218 215 219 211 213
+                        C207 208 213 201 218 204" fill="none" stroke="#ffb9b8" stroke-width="8"
+                        stroke-linecap="round" />
+
+                    <path d="M215 225
+                        C199 220 198 202 210 195
+                        C223 187 236 201 228 212
+                        C224 218 215 219 211 213" fill="none" stroke="#9d1c3c" stroke-width="3"
+                        stroke-linecap="round" />
+
+                </g>
+
+            </svg>
+
+        </div>
+
+        <p class="rose-message-large">
+            Çikolatam yok ama çiçeğim var.
+            <br>
+            Zaten sen varken tatlı başka bir şeye de gerek yok.
+            <br><br>
+            <strong>Kahveleri yap, ben geliyorum. ☕</strong>
+        </p>
+
+        <button class="rose-letter-button" onclick="openLetter()">
+            Sana küçük bir notum var
+        </button>
+
+    </section>
+
+
+    <!-- LETTER -->
+
+    <div class="letter-overlay" id="letterOverlay">
+
+        <div class="letter">
+
+            <div class="wax-seal">B</div>
+
+            <h2>Irem'e...</h2>
+
+            <p>
+                Bazen bazı şeyleri fazla uzatmaya gerek yoktur.
+                <br><br>
+                Ben ne istediğimi biliyorum. Seninle güzel anılar
+                biriktirmek, birlikte gülmek ve zamanın nasıl
+                geçtiğini anlamadığımız günler yaşamak istiyorum.
+                <br><br>
+                Her şeyin mükemmel olması gerekmiyor.
+                Biraz spontane, biraz eğlenceli, biraz da
+                bizim gibi olsun yeter.
+                <br><br>
+                Gerisini birlikte görürüz.
+            </p>
+
+            <div class="letter-signature">
+                Berk, sevgilerle.
+            </div>
+
+            <!-- EKLENEN KAPANIŞ CÜMLESİ -->
+
+            <p style="text-align:center; margin-top:25px; color:#741d39; font-style:italic;">
+                Uslu çocukları herkes sever...
+                <br>
+                Ben ise her zaman aykırı, küstah ve yetenekliydim.
+            </p>
+
+            <button class="close-letter" onclick="closeLetter()">
+                KAPAT
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let noCount = 0;
+
+        const messages = [
+
+            {
+                title: "Naz mı yapıyorsun? 😏",
+                sub: "Bence ikimiz de ne istediğini biliyoruz.<br><strong>Tekrar düşün.</strong>",
+                no: "Hayır"
+            },
+
+            {
+                title: "Güzel deneme. 😎",
+                sub: "Beni bu kadar kolay vazgeçirebileceğini mi sandın?<br><strong>Doğru butona bas.</strong>",
+                no: "Hâlâ hayır"
+            },
+
+            {
+                title: "Şansını zorluyorsun Irem. 🔥",
+                sub: "Bak 'Evet' butonu giderek büyüyor...<br><strong>Direnmeyi bırak bence.</strong>",
+                no: "Son kararım"
+            }
+
+        ];
+
+
+        // NO BUTTON
+
+        function thinkAgain() {
+
+            const box = document.getElementById("questionBox");
+            const title = document.getElementById("titleText");
+            const sub = document.getElementById("subText");
+            const yesBtn = document.getElementById("yesBtn");
+            const noBtn = document.getElementById("noBtn");
+
+            box.classList.remove("shake");
+
+            void box.offsetWidth;
+
+            box.classList.add("shake");
+
+            noCount++;
+
+            if (noCount >= messages.length) {
+
+                title.innerHTML =
+                    "Uzatmayalım, direkt ana meseleye gelelim, Irem. 😏";
+
+                sub.innerHTML =
+                    "<strong>Sanırım artık ne seçeceğini biliyorsun.</strong>";
+
+                noBtn.classList.add("gone");
+
+                yesBtn.style.fontSize = "23px";
+                yesBtn.style.padding = "19px 40px";
+                yesBtn.style.width = "100%";
+
+                return;
+            }
+
+            const msg = messages[noCount - 1];
+
+            title.innerHTML = msg.title;
+            sub.innerHTML = msg.sub;
+
+            noBtn.innerText = msg.no;
+
+            const newYesSize = Math.min(18 + noCount * 3, 27);
+            const newYesPad = Math.min(15 + noCount * 3, 23);
+
+            yesBtn.style.fontSize = newYesSize + "px";
+            yesBtn.style.padding = newYesPad + "px 36px";
+            yesBtn.style.width = Math.min(80 + noCount * 8, 96) + "%";
+
+            if (noCount === 2) {
+                noBtn.style.transform = "scale(.92)";
+            }
+
+        }
+
+
+        // YES BUTTON
+
+        function sayYes() {
+
+            const successTitle =
+                document.getElementById("successTitle");
+
+            const successSub =
+                document.getElementById("successSub");
+
+            if (noCount === 0) {
+
+                successTitle.innerHTML =
+                    "Bu kadar kolay olacağını bilmiyordum. 😎";
+
+                successSub.innerHTML =
+                    "Hızlı kararlar hoşuma gider, Irem.<br>Güzel şeylerin başlangıcı bazen böyle olur. 🖤";
+
+            } else {
+
+                successTitle.innerHTML =
+                    "Doğru karar, Irem. 😏";
+
+                successSub.innerHTML =
+                    "Naz yapmaya gerek yoktu, ikimiz de sonunu biliyorduk.<br>Biraz naz, biraz heyecan... Güzel bir başlangıç oldu. 🖤";
+
+            }
+
+            document.getElementById("questionBox").style.display = "none";
+
+            const success =
+                document.getElementById("successMessage");
+
+            success.style.display = "block";
+
+            launchParticles();
+
+            // Yüzük sahnesinden sonra bağımsız gül sahnesini aç.
+
+            setTimeout(() => {
+
+                const roseStage =
+                    document.getElementById("roseStage");
+
+                roseStage.classList.add("active");
+
+            }, 4000);
+
+        }
+
+
+        // FLOATING PARTICLES
+
+        function launchParticles() {
+
+            const symbols = ["✦", "✧", "♥", "✴", "✨"];
+
+            for (let i = 0; i < 45; i++) {
+
+                setTimeout(() => {
+
+                    const particle = document.createElement("div");
+
+                    particle.classList.add("particle");
+
+                    particle.innerText =
+                        symbols[Math.floor(Math.random() * symbols.length)];
+
+                    particle.style.left = Math.random() * 100 + "vw";
+
+                    particle.style.fontSize =
+                        (12 + Math.random() * 19) + "px";
+
+                    particle.style.color =
+                        Math.random() > .5 ? "#d8b77b" : "#b83a58";
+
+                    particle.style.animationDuration =
+                        (3 + Math.random() * 3) + "s";
+
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 6500);
+
+                }, i * 100);
+
+            }
+
+        }
+
+
+        // LETTER
+
+        function openLetter() {
+
+            document.getElementById("letterOverlay").style.display = "flex";
+
+        }
+
+
+        function closeLetter() {
+
+            document.getElementById("letterOverlay").style.display = "none";
+
+        }
+
+
+        document.getElementById("letterOverlay").addEventListener(
+            "click",
+            function (event) {
+
+                if (event.target === this) {
+                    closeLetter();
+                }
+
+            }
+        );
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeLetter();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
